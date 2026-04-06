@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Responsive Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <span class="logo-mark">M</span>
+                <span class="logo-text">My Website</span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#" class="nav-link">Home</a></li>
+                    <li><a href="#" class="nav-link">About</a></li>
+                    <li><a href="#" class="nav-link">Services</a></li>
+                    <li><a href="#" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-eyebrow">Welcome to the future</p>
+            <h1 class="hero-title">Built for the<br><em>modern web</em></h1>
+            <p class="hero-sub">A responsive website crafted with care — beautiful on every screen, fast on every device.</p>
+            <div class="hero-actions">
+                <a href="#" class="btn btn-primary">Get Started</a>
+                <a href="#" class="btn btn-ghost">Learn More ↓</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="float-card fc1">
+                <div class="fc-icon">✦</div>
+                <span>Responsive</span>
+            </div>
+            <div class="float-card fc2">
+                <div class="fc-icon">◈</div>
+                <span>Modern</span>
+            </div>
+            <div class="float-card fc3">
+                <div class="fc-icon">⬡</div>
+                <span>Fast</span>
+            </div>
+            <div class="orb orb1"></div>
+            <div class="orb orb2"></div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="services-inner">
+            <div class="section-label">What we do</div>
+            <h2 class="section-title">Our <em>Services</em></h2>
+            <p class="section-sub">Everything you need to launch and grow your digital presence.</p>
+            <div class="service-grid">
+                <div class="card" style="--i:0">
+                    <div class="card-icon">◎</div>
+                    <h3>Web Design</h3>
+                    <p>Modern, pixel-perfect designs that work beautifully across all screen sizes and devices.</p>
+                    <a href="#" class="card-link">Explore →</a>
+                </div>
+                <div class="card featured" style="--i:1">
+                    <div class="card-badge">Popular</div>
+                    <div class="card-icon">⟡</div>
+                    <h3>Development</h3>
+                    <p>Clean, efficient, and maintainable code built with the latest web standards and best practices.</p>
+                    <a href="#" class="card-link">Explore →</a>
+                </div>
+                <div class="card" style="--i:2">
+                    <div class="card-icon">❋</div>
+                    <h3>Support</h3>
+                    <p>Reliable, fast, and friendly support whenever you need it — we've got your back.</p>
+                    <a href="#" class="card-link">Explore →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <section class="stats">
+        <div class="stats-inner">
+            <div class="stat"><span class="stat-num">98%</span><span class="stat-label">Client Satisfaction</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-num">150+</span><span class="stat-label">Projects Delivered</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-num">5★</span><span class="stat-label">Average Rating</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Support Available</span></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-mark">M</span>
+                <span>My Website</span>
+            </div>
+            <p class="footer-copy">© 2026 My Website. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger toggle
+        const ham = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        const navEl = document.querySelector('nav');
+        ham.addEventListener('click', () => {
+            ham.classList.toggle('open');
+            navLinks.classList.toggle('open');
+            navEl.classList.toggle('open');
+        });
+        // Close on link click
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            ham.classList.remove('open');
+            navLinks.classList.remove('open');
+            navEl.classList.remove('open');
+        }));
+
+        // Sticky header shrink
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.card, .stat, .hero-content').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
